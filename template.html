@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>A Letter to the Curious · Emisho.V</title>
+<style>
+@font-face{font-family:Caveat;src:url(assets/caveat.woff2);font-weight:400 700}
+@font-face{font-family:Moon;src:url(assets/title.ttf)}
+*{box-sizing:border-box}
+body{background:#fcf8f2;color:#282621;margin:0;font:18px Caveat,cursive}
+canvas{display:block;position:fixed;inset:0;pointer-events:none}
+button,a{color:inherit;background:none;border:none;font:inherit;cursor:pointer;padding:10px;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid #973122}
+#hit{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(var(--angle,-2deg));touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#hint{position:absolute;width:100%;left:0;top:calc(100% + 24px);font-size:21px;opacity:0;visibility:hidden;pointer-events:none}
+#hint.visible{opacity:1;visibility:visible;pointer-events:auto}
+@media(prefers-reduced-motion:no-preference){
+ #hint{transition:opacity 550ms ease-in-out,visibility 0s 550ms}
+ #hint.visible{transition:opacity 950ms cubic-bezier(.42,0,.32,1),visibility 0s}
+ @starting-style{#hint.visible{opacity:0}}
+}
+.link{position:fixed;top:50%;font:bold 17px Caveat;text-decoration:underline;text-underline-offset:2px;transform:translateY(-50%) rotate(-8deg);transition:color .2s}
+@keyframes revealLinks{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .link:not([hidden]){animation:revealLinks 950ms cubic-bezier(.42,0,.32,1) both}
+}
+.link:disabled{opacity:.55;cursor:default}.link:hover{text-decoration-thickness:2px}#tools:hover{color:#9e2819}
+#left{left:2%}#portfolio{right:2%}
+#tools{position:fixed;bottom:14px;right:17px;opacity:.7}
+#panel{position:fixed;right:20px;bottom:68px;width:min(288px,92vw);max-height:78dvh;overflow:auto;background:#fffdf8;border:1px solid #ded7cb;border-radius:14px;padding:18px;box-shadow:0 10px 44px #43251319;font:13px system-ui}
+h2{margin:0 0 12px;font:700 24px Caveat}
+#close{float:right;margin:-10px;font:22px system-ui}
+fieldset{display:flex;margin:6px 0 14px;background:#f1ede6;padding:3px;border:none;border-radius:9px}
+fieldset button{flex:1;border-radius:7px;padding:7px}
+[aria-pressed=true]{background:white;box-shadow:0 1px 4px #34251322;color:#942014}
+label{display:flex;align-items:center;justify-content:space-between;margin:11px 0}
+input{accent-color:#962417;max-width:48%}
+#timing{padding:11px 12px;background:#f4efe6;border-radius:10px;margin-bottom:14px}
+#timing label{margin:0 0 8px}
+#advance{width:100%;max-width:none;margin:0}
+#timing output{font-variant-numeric:tabular-nums;color:#842e21}
+#timing div{display:flex;gap:6px;margin-top:8px}
+#timing button{background:#fffdf8;border-radius:6px;flex:1;padding:7px 2px;font-size:12px}
+#timing button:active{background:#e8dfd1}
+#ranges label{display:grid;grid-template-columns:1fr 32px 45%;gap:4px}
+#ranges input{width:100%;max-width:none;margin:0}
+#ranges output{font-variant-numeric:tabular-nums;text-align:right;padding-right:4px}
+#saved{display:block;font-size:12px;color:#695f50;margin-top:8px}
+#reset{padding:0;text-decoration:underline}
+#status{position:fixed;top:50%;width:100%;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+@media(max-width:850px){.link{top:5%}#tools{bottom:4px;right:7px}}
+</style>
+<div id="status"></div>
+<article hidden class="sr"><h1>A Letter to the Curious</h1><p>I've always been fascinated by the things we can create when we allow ourselves to follow our curiosity.</p><p>Some of my favourite work has come from simply wondering what would happen if I tried something different. No brief, no expectations, just an idea and the desire to see where it leads.</p><p>To me, design has always been more than solving problems. It's also a means of expression, a playground for imagination, and an opportunity to make the ordinary feel a little less ordinary.</p><p>I hope I never lose that sense of wonder. The willingness to make things that don't necessarily need to exist, to explore unfamiliar territories, and to create simply for the joy of creating.</p><p>Here's to staying curious and making things just because we can.</p>Emisho.V, Designer &amp; Curious Human</article>
+<canvas></canvas>
+<button hidden id="hit"><span id="hint">Tap to Unfold/Fold</span></button>
+<a hidden class="link" id="left" href="mailto:emishovictor@gmail.com">Write Me</a>
+<a hidden id="portfolio" class="link" href="https://emishovictor.com/" target="_blank" rel="noopener">View Portfolio</a>
+<button id="tools" aria-label="Adjust letter" title="Adjust letter" aria-expanded="false" aria-controls="panel"><svg width="23" height="23" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button>
+<section hidden id="panel"><button id="close" aria-label="Close controls">×</button><h2>Letter settings</h2>
+<label>Sound<input type=checkbox checked id="sound"></label>
+<div id="timing">
+<label for="advance">Opening rustle <output id="offset" for="advance"></output></label>
+<input id="advance" type="range" min="0" max="450" step="5" value="150" aria-label="Advance opening rustle">
+<div><button id="original">Play original</button><button id="preview">Play adjusted</button></div>
+</div>
+Seal position<fieldset id="modes"><button>Exterior</button><button>Interior</button></fieldset>
+<div id="attachment">Stays attached to<fieldset id="edges"><button>Top flap</button><button>Bottom flap</button></fieldset></div>
+<label for="rotation"><span>Rotation <span id="degrees" aria-hidden="true">2°</span></span><input id="rotation" aria-label="Rotation" type="range" min="-12" max="12" step="0.5" value="2"></label>
+<div id="ranges"></div>
+
+<button id="reset">Reset settings</button><span id="saved" role="status"></span></section>
+<script>/*BUNDLE*/</script></html>

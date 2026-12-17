@@ -1,0 +1,12 @@
+{
+  "name": "a-letter-to-the-curious",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An interactive handwritten letter with folding paper and a wax seal.",
+  "scripts": {
+    "build": "node build.cjs",
+    "build:demo": "node build.cjs --demo"
+  },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "0.28.1" }
+}
